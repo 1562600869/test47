@@ -1,0 +1,400 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #1a1a2e;
+  color: #eee;
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.lobby {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 2rem;
+}
+
+.lobby h1 {
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  color: #00d4ff;
+}
+
+.lobby-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+.lobby-actions button,
+.lobby-actions input {
+  padding: 0.8rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: 100%;
+}
+
+.lobby-actions button {
+  background-color: #00d4ff;
+  color: #1a1a2e;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.lobby-actions button:hover {
+  background-color: #00b4db;
+}
+
+.lobby-actions button:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+}
+
+.lobby-actions input {
+  background-color: #16213e;
+  color: #eee;
+  border: 2px solid #0f3460;
+  text-align: center;
+  font-size: 1.5rem;
+  letter-spacing: 4px;
+}
+
+.lobby-actions input:focus {
+  outline: none;
+  border-color: #00d4ff;
+}
+
+.error-message {
+  color: #ff6b6b;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.room-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100vh;
+}
+
+.room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #16213e;
+  border-bottom: 1px solid #0f3460;
+}
+
+.room-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.room-info h2 {
+  color: #00d4ff;
+}
+
+.room-id {
+  background-color: #0f3460;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.signal-strength {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 20px;
+}
+
+.signal-bar {
+  width: 4px;
+  background-color: #333;
+  border-radius: 2px;
+  transition: background-color 0.3s;
+}
+
+.signal-bar.active {
+  background-color: #4caf50;
+}
+
+.signal-bar.medium {
+  background-color: #ff9800;
+}
+
+.signal-bar.weak {
+  background-color: #f44336;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.video-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: #000;
+}
+
+.remote-video {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.local-video-container {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  width: 200px;
+  height: 150px;
+  border: 2px solid #00d4ff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.local-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.waiting-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  font-size: 1.5rem;
+  color: #aaa;
+}
+
+.chat-panel {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  background-color: #16213e;
+  border-left: 1px solid #0f3460;
+}
+
+.chat-header {
+  padding: 1rem;
+  border-bottom: 1px solid #0f3460;
+  font-weight: bold;
+  color: #00d4ff;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chat-message {
+  max-width: 80%;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  word-wrap: break-word;
+}
+
+.chat-message.me {
+  background-color: #00d4ff;
+  color: #1a1a2e;
+  align-self: flex-end;
+}
+
+.chat-message.other {
+  background-color: #0f3460;
+  color: #eee;
+  align-self: flex-start;
+}
+
+.chat-timestamp {
+  font-size: 0.7rem;
+  opacity: 0.7;
+  margin-top: 0.2rem;
+}
+
+.chat-input {
+  display: flex;
+  padding: 0.5rem;
+  border-top: 1px solid #0f3460;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 0.5rem;
+  background-color: #0f3460;
+  border: none;
+  border-radius: 4px;
+  color: #eee;
+  margin-right: 0.5rem;
+}
+
+.chat-input input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #00d4ff;
+}
+
+.chat-input button {
+  padding: 0.5rem 1rem;
+  background-color: #00d4ff;
+  border: none;
+  border-radius: 4px;
+  color: #1a1a2e;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.chat-input button:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: #16213e;
+  border-top: 1px solid #0f3460;
+}
+
+.control-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.2s;
+}
+
+.control-btn.audio {
+  background-color: #4caf50;
+  color: white;
+}
+
+.control-btn.audio.muted {
+  background-color: #f44336;
+}
+
+.control-btn.video {
+  background-color: #4caf50;
+  color: white;
+}
+
+.control-btn.video.off {
+  background-color: #f44336;
+}
+
+.control-btn.screen {
+  background-color: #00d4ff;
+  color: #1a1a2e;
+}
+
+.control-btn.screen.active {
+  background-color: #ff9800;
+}
+
+.control-btn.hangup {
+  background-color: #f44336;
+  color: white;
+  width: 60px;
+  height: 60px;
+}
+
+.control-btn:hover {
+  transform: scale(1.1);
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background-color: #16213e;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+}
+
+.modal h2 {
+  color: #00d4ff;
+  margin-bottom: 1rem;
+}
+
+.modal p {
+  margin-bottom: 1.5rem;
+  color: #ccc;
+}
+
+.modal button {
+  padding: 0.8rem 2rem;
+  background-color: #00d4ff;
+  color: #1a1a2e;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal button:hover {
+  background-color: #00b4db;
+}
